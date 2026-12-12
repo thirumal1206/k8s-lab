@@ -1,56 +1,28 @@
-# Target architecture
+# Architecture
 
-GitLab CE on a local kind cluster, built as code. Each commit moves boxes from planned to done.
+Source: [architecture.drawio](architecture.drawio). Regenerate the images with `make diagrams`.
 
-Legend: green = done, amber = in progress, grey dashed = planned.
+## Layers
 
-```mermaid
-flowchart TB
-  user["Browser in local env"]
+![Layers](img/layers.svg)
 
-  subgraph kind["kind cluster lab-dev (Docker, local env)"]
-    subgraph cp["Control plane node"]
-      ports["Host ports 80 and 443 mapped in"]
-    end
+## Local env
 
-    subgraph sys["Platform"]
-      ms["metrics-server<br/>CPU and memory metrics"]
-      cnpg["CloudNativePG operator<br/>runs PostgreSQL"]
-      gw["Envoy Gateway<br/>Gateway API traffic entry"]
-    end
+![Local env](img/local-env.svg)
 
-    subgraph gl["Namespace gitlab"]
-      web["GitLab webservice<br/>UI and API"]
-      side["Sidekiq<br/>background jobs"]
-      gitaly["Gitaly<br/>Git repositories"]
-      db[("gitlab-db<br/>PostgreSQL 17, 2 pods")]
-      redis[("Redis or Valkey<br/>cache and queues")]
-      obj[("S3 compatible storage<br/>artifacts, uploads")]
-      runner["GitLab Runner<br/>runs CI jobs as pods"]
-    end
-  end
+## AWS target
 
-  user --> ports --> gw --> web
-  web --> db
-  web --> redis
-  web --> gitaly
-  web --> obj
-  side --> db
-  side --> redis
-  cnpg -. manages .-> db
-  runner --> web
+![AWS](img/aws.svg)
 
-  classDef done fill:#C0DD97,stroke:#3B6D11,color:#173404
-  classDef now fill:#FAC775,stroke:#854F0B,color:#412402
-  classDef planned fill:#F1EFE8,stroke:#888780,color:#444441,stroke-dasharray:4 3
+## GCP target
 
-  class ports,ms,cnpg,db done
-  class gw,web,side,gitaly,redis,obj,runner planned
-```
+![GCP](img/gcp.svg)
+
+## Service map
+
+![Service map](img/service-map.svg)
 
 ## Pieces
-
-Full diagram with official AWS and GCP icons: [architecture.drawio](architecture.drawio).
 
 | Job | Lab (kind) | Status | AWS (G10) | GCP (G10) |
 |---|---|---|---|---|
