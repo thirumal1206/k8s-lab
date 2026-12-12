@@ -1,0 +1,6 @@
+.state/
+.terragrunt-cache/
+.terraform/
+backend.tf
+tfplan
+.DS_Store
