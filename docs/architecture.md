@@ -2,7 +2,7 @@
 
 GitLab CE on a local kind cluster, built as code. Each commit moves boxes from planned to done.
 
-Legend: green = done and applied, amber = this step, grey dashed = planned.
+Legend: green = done, amber = in progress, grey dashed = planned.
 
 ```mermaid
 flowchart TB
@@ -44,8 +44,7 @@ flowchart TB
   classDef now fill:#FAC775,stroke:#854F0B,color:#412402
   classDef planned fill:#F1EFE8,stroke:#888780,color:#444441,stroke-dasharray:4 3
 
-  class ports,ms,cnpg done
-  class db now
+  class ports,ms,cnpg,db done
   class gw,web,side,gitaly,redis,obj,runner planned
 ```
 
@@ -58,7 +57,7 @@ Full diagram with official AWS and GCP icons: [architecture.drawio](architecture
 | Entry | host ports 80/443, Envoy Gateway | ports done, gateway planned | Network Load Balancer | Cloud Load Balancing |
 | Kubernetes | kind cluster `live/dev/cluster` | done | EKS | GKE |
 | Metrics | metrics-server | done | metrics-server | built in |
-| PostgreSQL | CloudNativePG `gitlab-db` | this step | RDS for PostgreSQL | Cloud SQL for PostgreSQL |
+| PostgreSQL | CloudNativePG `gitlab-db` | done | RDS for PostgreSQL | Cloud SQL for PostgreSQL |
 | Redis | Valkey pod | planned | ElastiCache (Valkey) | Memorystore |
 | Object storage | S3 compatible pod | planned | S3 | Cloud Storage |
 | Secrets, identity | Kubernetes Secrets | planned | Secrets Manager, EKS Pod Identity | Secret Manager, Workload Identity |

@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 
 STATUS = {  # done | now | planned (target = actor or cloud piece, no status)
     "ports": "done", "kind": "done", "metrics": "done", "cnpg": "done",
-    "db": "now",
+    "db": "done",
     "gateway": "planned", "gitlab": "planned", "redis": "planned", "obj": "planned",
     "secrets": "planned", "runner": "planned", "target": "target",
 }
