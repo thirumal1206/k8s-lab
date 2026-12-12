@@ -27,3 +27,13 @@ plan-all:
 lint:
 	tflint --init && tflint --chdir=modules/kind-cluster --config=../../.tflint.hcl
 	pre-commit run --all-files
+
+PAGES := layers local-env aws gcp service-map
+
+.PHONY: diagrams
+diagrams:
+	python3 docs/diagrams.py
+	@i=1; for p in $(PAGES); do \
+		drawio -x -f svg -p $$i -b 10 --embed-svg-fonts false --optimize-svg -o docs/img/$$p.svg docs/architecture.drawio >/dev/null; \
+		i=$$((i+1)); \
+	done
